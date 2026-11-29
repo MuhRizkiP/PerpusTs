@@ -1,0 +1,139 @@
+.hidden {
+    display: none;
+}
+
+.pesan {
+    padding: 60px 0;
+    text-align: center;
+    font-size: 18px;
+    color: #555;
+}
+
+/* Cover + judul */
+.detail-cover {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.detail-cover img {
+    width: 200px;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+}
+
+.detail-cover h1 {
+    font-size: 30px;
+    margin-top: 20px;
+}
+
+.penulis {
+    margin-top: 6px;
+    font-size: 18px;
+    color: #555;
+}
+
+/* Kotak dua kolom */
+.detail-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid #ddd;
+}
+
+.sinopsis,
+.info {
+    padding: 24px;
+    background-color: #f5f5f5;
+}
+
+.sinopsis {
+    border-right: 1px solid #ddd;
+}
+
+.sinopsis h2,
+.info h2 {
+    font-size: 20px;
+    margin-bottom: 14px;
+}
+
+.sinopsis p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* Informasi */
+.label {
+    margin-top: 16px;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #555;
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag {
+    padding: 4px 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    color: #333;
+    background-color: #fff;
+}
+
+/* Tombol baca */
+.btn-baca {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 12px 24px;
+    font-size: 16px;
+    text-decoration: none;
+    background-color: #333;
+    border: 1px solid #333;
+    color: #fff;
+    transition: 0.3s;
+}
+
+.btn-baca:hover {
+    background-color: #fff;
+    color: #333;
+}
+
+.btn-baca.mati {
+    background-color: #ccc;
+    border-color: #ccc;
+    color: #666;
+    pointer-events: none;
+}
+.btn-bookmark {
+    margin-top: 24px;
+    margin-left: 10px;
+    padding: 12px 24px;
+    font-size: 16px;
+    background: none;
+    border: 1px solid #333;
+    color: #333;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-bookmark:hover {
+    background-color: #eee;
+}
+
+.btn-bookmark.tersimpan {
+    background-color: #eee;
+}
+
+#modal-koleksi {
+    display: flex;
+}
+
+#modal-koleksi.hidden {
+    display: none;
+}
