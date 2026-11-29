@@ -139,16 +139,12 @@ async function tampilkan(buku) {
     document.getElementById("hak-cipta").textContent = buku.copyright === false ? "Domain Publik (Bebas)" : (buku.copyright ? "Dilindungi Hak Cipta" : "Tidak Diketahui");
     document.getElementById("unduhan").textContent = (buku.download_count || 0).toLocaleString("id-ID") + " kali";
 
-    // Tombol baca
-    const linkBaca =
-        buku.formats["text/html"] ||
-        buku.formats["text/html; charset=utf-8"] ||
-        buku.formats["application/epub+zip"] ||
-        buku.formats["text/plain; charset=utf-8"];
-
+    // Tombol baca — langsung buka reader internal MYPERPUS tanpa redirect keluar
     const btnBaca = document.getElementById("btn-baca");
-    if (linkBaca) {
-        btnBaca.href = linkBaca;
+    if (buku.id) {
+        btnBaca.href = "reader.html?id=" + encodeURIComponent(buku.id);
+        btnBaca.removeAttribute("target");
+        btnBaca.removeAttribute("rel");
     } else {
         btnBaca.textContent = "Belum bisa dibaca";
         btnBaca.classList.add("mati");

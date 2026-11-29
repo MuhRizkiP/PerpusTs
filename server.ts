@@ -17,7 +17,7 @@ import {
   users,
 } from './src/db/schema.ts';
 import { AuthRequest, requireAdmin, requireAuth } from './src/middleware/auth.ts';
-import { fetchBookDetail, fetchBooksList } from './src/services/openlibrary.ts';
+import { fetchBookCover, fetchBookDetail, fetchBooksList, fetchBookTextPage } from './src/services/openlibrary.ts';
 
 const app = express();
 const PORT = 3000;
@@ -121,6 +121,8 @@ const userPages = [
   ['/explore.html', 'explore'],
   ['/detail', 'detail'],
   ['/detail.html', 'detail'],
+  ['/reader', 'reader'],
+  ['/reader.html', 'reader'],
   ['/library', 'library'],
   ['/library.html', 'library'],
   ['/login', 'login'],
@@ -198,6 +200,36 @@ async function handleBookDetail(req: Request, res: Response) {
 }
 
 app.get('/api/books', handleBookList);
+app.get('/api/books/:id/cover', async (req: Request, res: Response) => {
+  const bId = parsePositiveInt(req.params.id);
+  if (!bId) return fail(res, 'ID buku tidak valid.', 400);
+  try {
+    const title = typeof req.query.title === 'string' ? req.query.title : undefined;
+    const author = typeof req.query.author === 'string' ? req.query.author : undefined;
+    const cover = await fetchBookCover(bId, title, author);
+    res.setHeader('Content-Type', cover.contentType);
+    res.setHeader('Cache-Control', 'public, max-age=86400');
+    return res.send(cover.body);
+  } catch (error) {
+    console.error('Book cover error:', error);
+    return fail(res, 'Gagal memuat sampul buku.', 502);
+  }
+});
+app.get('/api/books/:id/read', async (req: Request, res: Response) => {
+  const bId = parsePositiveInt(req.params.id);
+  if (!bId) return fail(res, 'ID buku tidak valid.', 400);
+  const page = Math.max(1, parseInt(String(req.query.page ?? '1'), 10) || 1);
+  try {
+    const data = await fetchBookTextPage(bId, page);
+    if (!data) {
+      return fail(res, 'Teks lengkap buku tidak tersedia.', 404);
+    }
+    return ok(res, 'Halaman buku berhasil dimuat', data);
+  } catch (error) {
+    console.error('Book reader error:', error);
+    return fail(res, 'Gagal memuat isi buku.', 502);
+  }
+});
 app.get('/api/books/:id', handleBookDetail);
 app.get('/api/gutendex/books', handleBookList);
 app.get('/api/gutendex/books/:id', handleBookDetail);

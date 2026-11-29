@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baca Buku - MYPERPUS</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/reader.css">
+</head>
+
+<body class="reader-page">
+    <div class="reader-topbar">
+        <div class="reader-nav-left">
+            <a id="reader-back-link" href="explore.html" class="reader-back-btn">← Kembali</a>
+            <div class="reader-book-meta">
+                <div class="reader-book-title" id="reader-title">Memuat buku...</div>
+                <div class="reader-book-author" id="reader-author">MYPERPUS Reader</div>
+            </div>
+        </div>
+
+        <div class="reader-controls">
+            <select id="reader-chapter-select" class="reader-select hidden" aria-label="Pilih Bab">
+                <option value="">-- Lompat ke Bab --</option>
+            </select>
+            <button type="button" id="btn-font-dec" class="reader-ctrl-btn" title="Perkecil Teks">A-</button>
+            <button type="button" id="btn-font-inc" class="reader-ctrl-btn" title="Perbesar Teks">A+</button>
+            <select id="reader-theme-select" class="reader-select" aria-label="Tema Baca">
+                <option value="light">Tema Terang</option>
+                <option value="sepia">Tema Sepia</option>
+                <option value="dark">Tema Gelap</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="reader-progress-track">
+        <div class="reader-progress-fill" id="reader-progress-fill"></div>
+    </div>
+
+    <div class="reader-main">
+        <article class="reader-paper">
+            <div id="reader-status" class="reader-status">Mengunduh teks lengkap buku... Mohon tunggu sebentar.</div>
+            <div id="reader-content" class="reader-content hidden"></div>
+        </article>
+
+        <div id="reader-bottom-bar" class="reader-bottom-bar hidden">
+            <button type="button" id="btn-prev-page" class="reader-page-btn">← Sebelumnya</button>
+
+            <div class="reader-page-jump">
+                <span>Halaman</span>
+                <input type="number" id="input-page-num" class="reader-page-input" min="1" value="1">
+                <span id="reader-total-pages">dari 1</span>
+            </div>
+
+            <button type="button" id="btn-next-page" class="reader-page-btn">Berikutnya →</button>
+        </div>
+    </div>
+
+    <script src="/js/firebase-auth.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/reader.js"></script>
+</body>
+
+</html>
