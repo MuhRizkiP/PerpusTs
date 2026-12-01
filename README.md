@@ -1,58 +1,114 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# MYPERPUS — Perpustakaan Digital (Laravel 13)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi perpustakaan digital berbasis **Laravel 13** (100% ekosistem Laravel: Blade, Tailwind CSS v4, Vite, Alpine.js, Eloquent ORM, dan Session Auth) hasil migrasi dari `PerpusTs`.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur Utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Pengunjung & Pembaca (`user`)
+- **Beranda & Katalog ([HomeController](app/Http/Controllers/HomeController.php), [CatalogController](app/Http/Controllers/CatalogController.php)):** Menampilkan pengumuman aktif, buku pilihan editor, riwayat lanjut baca, serta eksplorasi katalog buku klasik dari Internet Archive dengan filter topik, pencarian, dan cache.
+- **Detail Buku & Ulasan ([detail.blade.php](resources/views/detail.blade.php)):** Informasi buku, sinopsis, subjek, rata-rata rating, ulasan pembaca, tombol bookmark, status baca (`want`, `reading`, `finished`), dan manajemen rak koleksi.
+- **Pembaca Teks Interaktif ([ReaderController](app/Http/Controllers/ReaderController.php), [reader.blade.php](resources/views/reader.blade.php)):** Paginasi teks buku otomatis, navigasi bab, progress bar, pengatur ukuran font (`A-` / `A+`), serta tema baca (`Terang`, `Sepia`, `Gelap`).
+- **Library Pribadi ([LibraryController](app/Http/Controllers/LibraryController.php)):** Kelola Bookmark, Riwayat Bacaan, Status Baca, dan Rak Koleksi pribadi.
+- **Autentikasi & Profil ([AuthController](app/Http/Controllers/AuthController.php), [ProfileController](app/Http/Controllers/ProfileController.php)):** Registrasi, login, logout berbasis Laravel Session Auth, edit profil, riwayat ulasan, dan hapus akun permanen.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Administrator (`admin`)
+- **Dashboard Statistik ([DashboardController](app/Http/Controllers/Admin/DashboardController.php)):** Ringkasan pengguna, bookmark, ulasan, buku pilihan/disembunyikan, 5 buku terpopuler, dan log aktivitas terbaru.
+- **Manajemen Pengguna ([UserController](app/Http/Controllers/Admin/UserController.php)):** Pencarian, filter role (`user` / `admin`), aktivasi/nonaktifkan akun, dan hapus akun.
+- **Moderasi Ulasan ([ReviewController](app/Http/Controllers/Admin/ReviewController.php)):** Toggle visibilitas ulasan (`visible` / `hidden`).
+- **Kurasi Katalog ([FeaturedBookController](app/Http/Controllers/Admin/FeaturedBookController.php), [HiddenBookController](app/Http/Controllers/Admin/HiddenBookController.php)):** Kelola buku pilihan editor dan sembunyikan buku tertentu dari katalog publik.
+- **Pengumuman & Log Aktivitas ([AnnouncementController](app/Http/Controllers/Admin/AnnouncementController.php), [AuditLogController](app/Http/Controllers/Admin/AuditLogController.php)):** Publikasi pengumuman dan pencatatan audit seluruh aksi admin.
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Teknologi yang Digunakan
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **Backend:** PHP 8.3+, Laravel 13, Eloquent ORM, Form Requests (`app/Http/Requests`), Services (`app/Services`), Policies (`app/Policies`), Middleware (`active`, `admin`).
+- **Frontend:** Blade Templates & Components (`resources/views`), Tailwind CSS v4 (Vite), Alpine.js.
+- **Database:** SQLite default (`database/database.sqlite`, mendukung PostgreSQL/MySQL via `.env`).
+- **Testing:** PHPUnit Feature Tests (`tests/Feature`).
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
+## Struktur Proyek
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```text
+app/
+├── Http/
+│   ├── Controllers/
+│   │   ├── Admin/          # Dashboard, Users, Reviews, Featured, Hidden, Announcements, Logs
+│   │   └── ...             # Auth, Home, Catalog, Reader, Library, Review, Profile
+│   ├── Middleware/         # EnsureUserIsActive, EnsureUserIsAdmin
+│   └── Requests/           # Form Request validation classes
+├── Models/                 # 11 Eloquent Models (User, Bookmark, ReadingHistory, dll.)
+├── Policies/               # BookCollectionPolicy, ReviewPolicy
+└── Services/               # CatalogService, LibraryService, AuditLogService
+database/
+├── factories/              # UserFactory
+├── migrations/             # Skema users & 10 tabel MYPERPUS
+└── seeders/                # DatabaseSeeder (akun default & data contoh)
+resources/
+├── css/app.css             # Entry Tailwind CSS v4
+├── js/app.js               # Entry Alpine.js
+└── views/
+    ├── admin/              # Tampilan panel admin
+    ├── auth/               # Login & Register
+    ├── components/         # Komponen Blade (book-card, flash)
+    └── layouts/            # Layout utama (app, admin)
+routes/
+└── web.php                 # Definisi seluruh route aplikasi
+tests/
+└── Feature/                # ExampleTest, MyperpusFeatureTest
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## Instalasi & Menjalankan Lokal
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+1. **Instal dependensi PHP & Node.js:**
+   ```bash
+   composer install
+   npm install
+   ```
 
-## Code of Conduct
+2. **Siapkan environment & key aplikasi:**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+3. **Jalankan migrasi dan seeder:**
+   ```bash
+   php artisan migrate:fresh --seed
+   ```
 
-## Security Vulnerabilities
+4. **Build aset frontend (atau jalankan mode dev):**
+   ```bash
+   npm run build
+   # atau untuk development: npm run dev
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+5. **Jalankan server Laravel:**
+   ```bash
+   php artisan serve
+   ```
+   Akses aplikasi di `http://127.0.0.1:8000`.
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Akun Default Seeder
+
+| Role | Email | Password |
+| :--- | :--- | :--- |
+| **Admin** | `admin@myperpus.test` | `password` |
+| **User** | `pembaca@myperpus.test` | `password` |
+
+---
+
+## Pengujian Otomatis
+
+Jalankan seluruh unit dan feature test dengan:
+```bash
+php artisan test
+```
