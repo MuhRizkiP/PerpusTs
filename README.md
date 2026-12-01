@@ -1,69 +1,58 @@
-# 📚 MYPERPUS — Perpustakaan Digital (Laravel 12)
+<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-Aplikasi perpustakaan digital interaktif dengan fitur lengkap untuk dua peran (**User** dan **Administrator**), dibangun dengan **Laravel 12**, **Laravel Sanctum**, dan database **SQLite** (*Zero-Setup*).
+<p align="center">
+<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+</p>
 
----
+## About Laravel
 
-## 📁 Struktur Proyek
+Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
-```text
-.
-├── app/
-│   ├── Http/
-│   │   ├── Controllers/Api/   # Auth, Profile, Bookmark, History, Collection, Review, Admin
-│   │   └── Middleware/        # EnsureUserIsActive, RequireAdmin, SecurityHeaders
-│   ├── Models/                # Eloquent Models (User, Bookmark, Review, dll.)
-│   ├── Providers/             # Rate limiter & service provider
-│   └── Support/               # Trait ApiResponse (format JSON & paginasi konsisten)
-├── bootstrap/                 # Konfigurasi routing, middleware, & exception JSON API
-├── config/                    # Konfigurasi Laravel & Sanctum
-├── database/
-│   ├── migrations/            # Skema tabel users, aktivitas user, & fitur admin
-│   ├── seeders/               # DatabaseSeeder (auto-seed Admin dari .env)
-│   └── database.sqlite        # File database SQLite lokal
-├── public/
-│   ├── css/                   # Stylesheet terpusat (style.css, auth.css, admin.css, dll.)
-│   └── js/                    # Script frontend (api.js, navbar-dropdown.js, admin-common.js, dll.)
-├── resources/views/
-│   ├── admin/                 # Blade views panel Admin (index, users, reviews, featured, hidden, announcements, logs)
-│   └── *.blade.php            # Blade views User (index, explore, detail, library, login, register, profile)
-├── routes/
-│   ├── api.php                # 52 endpoint REST API
-│   └── web.php                # Routing halaman web Blade
-└── tests/Feature/             # Pengujian end-to-end API & Blade
+- [Simple, fast routing engine](https://laravel.com/docs/routing).
+- [Powerful dependency injection container](https://laravel.com/docs/container).
+- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
+- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
+- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
+- [Robust background job processing](https://laravel.com/docs/queues).
+- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+
+Laravel is accessible, powerful, and provides tools required for large, robust applications.
+
+## Learning Laravel
+
+Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+
+In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+
+You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+
+## Agentic Development
+
+Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+
+```bash
+composer require laravel/boost --dev
+
+php artisan boost:install
 ```
 
----
+Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
 
-## 🚀 Cara Menjalankan
+## Contributing
 
-1. **Siapkan `.env`** (salin dari `.env.example` bila belum ada):
-   ```powershell
-   copy .env.example .env
-   php artisan key:generate
-   ```
-   *(Opsional) Isi `ADMIN_EMAIL`, `ADMIN_USERNAME`, dan `ADMIN_PASSWORD` di `.env` untuk membuat akun admin pertama.*
+Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
 
-2. **Jalankan Migrasi & Seeder:**
-   ```powershell
-   php artisan migrate --seed
-   ```
+## Code of Conduct
 
-3. **Jalankan Server Lokal:**
-   ```powershell
-   php artisan serve
-   ```
-   *(Jika PHP dari XAMPP belum ada di PATH, gunakan `C:\xampp\php\php.exe artisan serve`)*
+In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
 
-4. **Akses Aplikasi:**
-   - **Beranda:** [http://127.0.0.1:8000](http://127.0.0.1:8000)
-   - **Login / Register:** [http://127.0.0.1:8000/login](http://127.0.0.1:8000/login)
-   - **Dashboard Admin:** [http://127.0.0.1:8000/admin](http://127.0.0.1:8000/admin)
+## Security Vulnerabilities
 
----
+If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
 
-## 🧪 Pengujian Otomatis
+## License
 
-```powershell
-php artisan test --filter=MyperpusApiTest
-```
+The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
